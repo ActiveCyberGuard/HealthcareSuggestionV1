@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্বাস্থ্য ও পুষ্টি গাইড - বাংলাদেশ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #4caf50;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .bmi-result {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .bmi-value {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bmi-category {
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .bmi-advice {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .bmi-scale {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .scale-item {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .scale-underweight { background: #bbdefb; color: #1565c0; }
+        .scale-normal { background: #c8e6c9; color: #2e7d32; }
+        .scale-overweight { background: #fff9c4; color: #f57f17; }
+        .scale-obese { background: #ffcdd2; color: #c62828; }
+
+        .calorie-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .calorie-value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .calorie-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .meal-plan {
+            margin-bottom: 30px;
+        }
+
+        .meal-header {
+            background: #ff9800;
+            color: white;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .meal-items {
+            border: 2px solid #ff9800;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 15px;
+        }
+
+        .meal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f9f9f9;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+
+        .meal-total {
+            text-align: right;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #e0e0e0;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .alert ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        .season-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .food-category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4caf50;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .tabs { flex-direction: column; }
+            .tab-btn { justify-content: center; }
+            .bmi-value { font-size: 3em; }
+            .calorie-value { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 স্বাস্থ্য ও পুষ্টি গাইড 🌾</h1>
+            <p class="subtitle">বাংলাদেশের মানুষের  জন্য সম্পূর্ণ স্বাস্থ্য সমাধান!</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('profile')">
+                👤 তথ্য ইনপুট
+            </button>
+            <button class="tab-btn" onclick="showTab('bmi')">
+                🧮 BMI ক্যালকুলেটর
+            </button>
+            <button class="tab-btn" onclick="showTab('calories')">
+                📊 ক্যালরি চাহিদা
+            </button>
+            <button class="tab-btn" onclick="showTab('meal')">
+                📅 খাবার পরিকল্পনা
+            </button>
+            <button class="tab-btn" onclick="showTab('foods')">
+                🍎 খাবার তালিকা
+            </button>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile" class="tab-content active">
+            <h2 style="margin-bottom: 20px;">আপনার তথ্য দিন</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>লিঙ্গ</label>
+                    <select id="gender" onchange="calculate()">
+                        <option value="male">পুরুষ</option>
+                        <option value="female">মহিলা</option>
+                        <option value="other">অন্যান্য</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>বয়স (বছর)</label>
+                    <input type="number" id="age" value="25" onchange="calculate()">
+                </div>
+
+                <div class="form-group">
+                    <label>উচ্চতা (সেন্টিমিটার)</label>
+                    <input type="number" id="height" value="170" onchange="calculate()">
+                </div>
+
+                <div class="form-group">
+                    <label>ওজন (কেজি)</label>
+                    <input type="number" id="weight" value="70" onchange="calculate()">
+                </div>
+
+                <div class="form-group">
+                    <label>কার্যক্রম লেভেল</label>
+                    <select id="activity" onchange="calculate()">
+                        <option value="1.2">বসে থাকা কাজ (খুব কম নড়াচড়া)</option>
+                        <option value="1.375">হালকা (সপ্তাহে ১-৩ দিন ব্যায়াম)</option>
+                        <option value="1.55" selected>মাঝারি (সপ্তাহে ৩-৫ দিন ব্যায়াম)</option>
+                        <option value="1.725">সক্রিয় (সপ্তাহে ৬-৭ দিন ব্যায়াম)</option>
+                        <option value="1.9">অতি সক্রিয় (কঠিন পরিশ্রম)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>লক্ষ্য</label>
+                    <select id="goal" onchange="calculate()">
+                        <option value="lose">ওজন কমাতে চাই</option>
+                        <option value="maintain" selected>ওজন ঠিক রাখতে চাই</option>
+                        <option value="gain">ওজন বাড়াতে চাই</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>💧 বর্তমান ঋতু</label>
+                <select id="season" onchange="calculate()">
+                    <option value="summer">গ্রীষ্মকাল (মার্চ-জুন)</option>
+                    <option value="monsoon">বর্ষাকাল (জুন-অক্টোবর)</option>
+                    <option value="autumn">শরৎকাল (অক্টোবর-নভেম্বর)</option>
+                    <option value="winter">শীতকাল (নভেম্বর-ফেব্রুয়ারি)</option>
+                    <option value="spring">বসন্তকাল (ফেব্রুয়ারি-মার্চ)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- BMI Tab -->
+        <div id="bmi" class="tab-content">
+            <h2 style="margin-bottom: 20px;">BMI (বডি মাস ইনডেক্স) রেজাল্ট</h2>
+            <div class="bmi-result">
+                <div class="bmi-value" id="bmiValue">--</div>
+                <div class="bmi-category" id="bmiCategory">--</div>
+                <div class="bmi-advice" id="bmiAdvice">
+                    আপনার তথ্য ইনপুট করুন
+                </div>
+            </div>
+            <div class="bmi-scale">
+                <div class="scale-item scale-underweight">
+                    <div>কম ওজন</div>
+                    <div>&lt; 18.5</div>
+                </div>
+                <div class="scale-item scale-normal">
+                    <div>স্বাভাবিক</div>
+                    <div>18.5 - 24.9</div>
+                </div>
+                <div class="scale-item scale-overweight">
+                    <div>বেশি ওজন</div>
+                    <div>25 - 29.9</div>
+                </div>
+                <div class="scale-item scale-obese">
+                    <div>মোটা</div>
+                    <div>≥ 30</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calories Tab -->
+        <div id="calories" class="tab-content">
+            <h2 style="margin-bottom: 20px;">আপনার দৈনিক ক্যালরি চাহিদা</h2>
+            <div class="grid-2" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="calorie-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="calorie-label">বেসাল মেটাবলিক রেট (BMR)</div>
+                    <div class="calorie-value" id="bmrValue">--</div>
+                    <div class="calorie-label">ক্যালরি/দিন</div>
+                </div>
+                <div class="calorie-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="calorie-label">মোট খরচ (TDEE)</div>
+                    <div class="calorie-value" id="tdeeValue">--</div>
+                    <div class="calorie-label">ক্যালরি/দিন</div>
+                </div>
+                <div class="calorie-box" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="calorie-label">লক্ষ্য ক্যালরি</div>
+                    <div class="calorie-value" id="targetValue">--</div>
+                    <div class="calorie-label">ক্যালরি/দিন</div>
+                </div>
+            </div>
+            <div class="alert">
+                <div class="alert-title">📌 পরামর্শ:</div>
+                <ul id="calorieAdvice">
+                    <li>আপনার তথ্য ইনপুট করুন</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Meal Plan Tab -->
+        <div id="meal" class="tab-content">
+            <h2 style="margin-bottom: 20px;">আজকের খাবার পরিকল্পনা</h2>
+            <div class="season-badge" id="seasonBadge">ঋতু: --</div>
+            <div id="mealPlanContent"></div>
+        </div>
+
+        <!-- Foods Tab -->
+        <div id="foods" class="tab-content">
+            <h2 style="margin-bottom: 20px;">খাবারের পুষ্টিগুণ তালিকা</h2>
+            <div id="foodsContent"></div>
+        </div>
+
+        <footer>
+            <p>💚 বাংলাদেশের মানুষের স্বাস্থ্যসেবার জন্য</p>
+            <p style="margin-top: 10px;">ডাক্তারের পরামর্শ ছাড়া কোনো বড় পরিবর্তন করবেন না</p>
+            <p>এই প্রোগ্রাম শুধুমাত্র বাংলাদেশের জন্য প্রযোজ্য।ধন্যবাদ</p>
+            <p>Developed By: MD.AL-AMIN V1.0</p>
+        </footer>
+    </div>
+
+    <script>
+        // খাবারের ডাটাবেস
+        const foodDatabase = {
+            vegetables: [
+                { name: 'পালং শাক', calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4, fiber: 2.2, seasonal: ['winter', 'spring'] },
+                { name: 'লাউ', calories: 14, protein: 0.6, carbs: 3.4, fat: 0.02, fiber: 0.5, seasonal: ['summer', 'monsoon'] },
+                { name: 'টমেটো', calories: 18, protein: 0.9, carbs: 3.9, fat: 0.2, fiber: 1.2, seasonal: ['winter', 'spring'] },
+                { name: 'বেগুন', calories: 25, protein: 1, carbs: 5.9, fat: 0.2, fiber: 3, seasonal: ['winter', 'summer'] },
+                { name: 'মিষ্টি কুমড়া', calories: 26, protein: 1, carbs: 6.5, fat: 0.1, fiber: 0.5, seasonal: ['winter'] },
+                { name: 'শসা', calories: 16, protein: 0.7, carbs: 3.6, fat: 0.1, fiber: 0.5, seasonal: ['summer'] },
+                { name: 'গাজর', calories: 41, protein: 0.9, carbs: 9.6, fat: 0.2, fiber: 2.8, seasonal: ['winter'] },
+                { name: 'বাঁধাকপি', calories: 25, protein: 1.3, carbs: 5.8, fat: 0.1, fiber: 2.5, seasonal: ['winter'] },
+                { name: 'ঢেঁড়স', calories: 33, protein: 1.9, carbs: 7.5, fat: 0.2, fiber: 3.2, seasonal: ['summer', 'monsoon'] },
+                { name: 'আলু', calories: 77, protein: 2, carbs: 17, fat: 0.1, fiber: 2.1, seasonal: ['all'] }
+            ],
+            fruits: [
+                { name: 'আম', calories: 60, protein: 0.8, carbs: 15, fat: 0.4, fiber: 1.6, seasonal: ['summer'] },
+                { name: 'কলা', calories: 89, protein: 1.1, carbs: 23, fat: 0.3, fiber: 2.6, seasonal: ['all'] },
+                { name: 'পেঁপে', calories: 43, protein: 0.5, carbs: 11, fat: 0.3, fiber: 1.7, seasonal: ['all'] },
+                { name: 'আনারস', calories: 50, protein: 0.5, carbs: 13, fat: 0.1, fiber: 1.4, seasonal: ['summer'] },
+                { name: 'কমলা', calories: 47, protein: 0.9, carbs: 12, fat: 0.1, fiber: 2.4, seasonal: ['winter'] },
+                { name: 'জাম', calories: 60, protein: 0.7, carbs: 15, fat: 0.2, fiber: 0.3, seasonal: ['summer'] },
+                { name: 'লিচু', calories: 66, protein: 0.8, carbs: 17, fat: 0.4, fiber: 1.3, seasonal: ['summer'] },
+                { name: 'পেয়ারা', calories: 68, protein: 2.6, carbs: 14, fat: 1, fiber: 5.4, seasonal: ['winter', 'spring'] },
+                { name: 'কাঁঠাল', calories: 95, protein: 1.7, carbs: 23, fat: 0.6, fiber: 1.5, seasonal: ['summer'] },
+                { name: 'তরমুজ', calories: 30, protein: 0.6, carbs: 8, fat: 0.2, fiber: 0.4, seasonal: ['summer'] }
+            ],
+            grains: [
+                { name: 'ভাত (১ কাপ)', calories: 206, protein: 4.3, carbs: 45, fat: 0.4, fiber: 0.6 },
+                { name: 'রুটি (১টি)', calories: 71, protein: 2.4, carbs: 15, fat: 0.4, fiber: 2 },
+                { name: 'খিচুড়ি (১ বাটি)', calories: 180, protein: 6, carbs: 32, fat: 3, fiber: 3 },
+                { name: 'পরোটা (১টি)', calories: 126, protein: 3, carbs: 18, fat: 5, fiber: 1 }
+            ],
+            proteins: [
+                { name: 'ডিম (১টি)', calories: 78, protein: 6.3, carbs: 0.6, fat: 5.3, fiber: 0 },
+                { name: 'মুরগির মাংস (১০০গ্রাম)', calories: 165, protein: 31, carbs: 0, fat: 3.6, fiber: 0 },
+                { name: 'মাছ - রুই (১০০গ্রাম)', calories: 97, protein: 16.6, carbs: 0, fat: 3.2, fiber: 0 },
+                { name: 'মাছ - ইলিশ (১০০গ্রাম)', calories: 310, protein: 16.2, carbs: 0, fat: 27, fiber: 0 },
+                { name: 'মাছ - কাতলা (১০০গ্রাম)', calories: 127, protein: 19.2, carbs: 0, fat: 5.2, fiber: 0 },
+                { name: 'ডাল (১ বাটি)', calories: 116, protein: 9, carbs: 20, fat: 0.4, fiber: 8 },
+                { name: 'দই (১ কাপ)', calories: 149, protein: 8.5, carbs: 11.4, fat: 8, fiber: 0 },
+                { name: 'ছানা (১০০গ্রাম)', calories: 265, protein: 18, carbs: 3.4, fat: 20, fiber: 0 }
+            ],
+            snacks: [
+                { name: 'মুড়ি (১ কাপ)', calories: 56, protein: 1.2, carbs: 12.5, fat: 0.1, fiber: 0.3 },
+                { name: 'চানাচুর (১ কাপ)', calories: 540, protein: 12, carbs: 56, fat: 30, fiber: 4 },
+                { name: 'বাদাম (১০ টি)', calories: 60, protein: 2.5, carbs: 2, fat: 5, fiber: 1 },
+                { name: 'ছোলা (১ কাপ)', calories: 269, protein: 14.5, carbs: 45, fat: 4.3, fiber: 12.5 }
+            ]
+        };
+
+        const seasonMap = {
+            summer: 'গ্রীষ্মকাল',
+            monsoon: 'বর্ষাকাল',
+            autumn: 'শরৎকাল',
+            winter: 'শীতকাল',
+            spring: 'বসন্তকাল',
+            all: 'সারা বছর'
+        };
+
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+
+            if (!height || !weight) return null;
+
+            const heightInM = height / 100;
+            const bmi = (weight / (heightInM * heightInM)).toFixed(1);
+
+            let category, color, advice;
+
+            if (bmi < 18.5) {
+                category = 'কম ওজন';
+                color = '#1565c0';
+                advice = 'আপনার ওজন স্বাভাবিকের চেয়ে কম। পুষ্টিকর খাবার বেশি খান এবং প্রয়োজনে ডাক্তারের পরামর্শ নিন।';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'স্বাভাবিক ওজন';
+                color = '#2e7d32';
+                advice = 'আপনার ওজন একদম ঠিক আছে! এভাবেই সুষম খাবার খান এবং নিয়মিত ব্যায়াম করুন।';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'অতিরিক্ত ওজন';
+                color = '#f57f17';
+                advice = 'আপনার ওজন একটু বেশি। সুষম খাবার, ব্যায়াম এবং স্বাস্থ্যকর জীবনযাপন করুন।';
+            } else {
+                category = 'মোটা';
+                color = '#c62828';
+                advice = 'আপনার ওজন অনেক বেশি। অবশ্যই ডাক্তারের পরামর্শ নিন এবং স্বাস্থ্যকর খাবার খান।';
+            }
+
+            document.getElementById('bmiValue').textContent = bmi;
+            document.getElementById('bmiValue').style.color = color;
+            document.getElementById('bmiCategory').textContent = category;
+            document.getElementById('bmiCategory').style.color = color;
+            document.getElementById('bmiAdvice').textContent = advice;
+
+            return bmi;
+        }
+
+        function calculateCalories() {
+            const gender = document.getElementById('gender').value;
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            const goal = document.getElementById('goal').value;
+            const season = document.getElementById('season').value;
+
+            if (!age || !height || !weight) return;
+
+            let bmr;
+            if (gender === 'male') {
+                bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+            } else if (gender === 'female') {
+                bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+            } else {
+                bmr = 467.978 + (11.322 * weight) + (3.949 * height) - (5.004 * age);
+            }
+
+            let tdee = bmr * activity;
+
+            // Seasonal adjustment
+            const seasonalAdj = {
+                summer: 1.0,
+                monsoon: 1.05,
+                autumn: 1.0,
+                winter: 1.1,
+                spring: 1.0
+            };
+            tdee *= seasonalAdj[season];
+
+            let target = tdee;
+            if (goal === 'lose') {
+                target = tdee - 500;
+            } else if (goal === 'gain') {
+                target = tdee + 500;
+            }
+
+            document.getElementById('bmrValue').textContent = Math.round(bmr);
+            document.getElementById('tdeeValue').textContent = Math.round(tdee);
+            document.getElementById('targetValue').textContent = Math.round(target);
+
+            // Update advice
+            const adviceElement = document.getElementById('calorieAdvice');
+            let adviceHTML = '';
+
+            if (goal === 'lose') {
+                adviceHTML = `
+                    <li>ওজন কমাতে প্রতিদিন ${Math.round(target)} ক্যালরি খান</li>
+                    <li>সপ্তাহে ০.৫-১ কেজি ওজন কমানো স্বাস্থ্যকর</li>
+                    <li>বেশি সবজি ও প্রোটিন খান, তেল-চর্বি কমান</li>
+                    <li>পর্যাপ্ত পানি পান করুন (৮-১০ গ্লাস)</li>
+                `;
+            } else if (goal === 'maintain') {
+                adviceHTML = `
+                    <li>ওজন ঠিক রাখতে প্রতিদিন ${Math.round(target)} ক্যালরি খান</li>
+                    <li>সুষম খাবার ও নিয়মিত ব্যায়াম করুন</li>
+                    <li>পর্যাপ্ত পানি পান করুন (৮-১০ গ্লাস)</li>
+                    <li>পর্যাপ্ত ঘুম নিশ্চিত করুন (৭-৮ ঘণ্টা)</li>
+                `;
+            } else {
+                adviceHTML = `
+                    <li>ওজন বাড়াতে প্রতিদিন ${Math.round(target)} ক্যালরি খান</li>
+                    <li>সপ্তাহে ০.৫ কেজি ওজন বাড়ানো স্বাস্থ্যকর</li>
+                    <li>বেশি প্রোটিন ও কার্বোহাইড্রেট খান</li>
+                    <li>নিয়মিত ব্যায়াম করুন (বিশেষত শক্তি বৃদ্ধির ব্যায়াম)</li>
+                `;
+            }
+            adviceElement.innerHTML = adviceHTML;
+
+            generateMealPlan(Math.round(target));
+        }
+
+        function generateMealPlan(targetCalories) {
+            const season = document.getElementById('season').value;
+            document.getElementById('seasonBadge').textContent = `ঋতু: ${seasonMap[season]}`;
+
+            // Filter seasonal foods
+            const seasonalVeggies = foodDatabase.vegetables.filter(v => 
+                v.seasonal.includes(season) || v.seasonal.includes('all')
+            );
+            const seasonalFruits = foodDatabase.fruits.filter(f => 
+                f.seasonal.includes(season) || f.seasonal.includes('all')
+            );
+
+            const meals = {
+                breakfast: {
+                    title: '🌅 সকালের নাস্তা',
+                    items: [
+                        { ...foodDatabase.grains[1], quantity: '২টি রুটি', count: 2 },
+                        { ...foodDatabase.proteins[0], quantity: '২টি ডিম', count: 2 },
+                        { ...seasonalFruits[0], quantity: '১টি মাঝারি', count: 1 }
+                    ]
+                },
+                lunch: {
+                    title: '☀️ দুপুরের খাবার',
+                    items: [
+                        { ...foodDatabase.grains[0], quantity: '১.৫ কাপ ভাত', count: 1.5 },
+                        { ...foodDatabase.proteins[2], quantity: '১০০ গ্রাম মাছ', count: 1 },
+                        { ...foodDatabase.proteins[5], quantity: '১ বাটি ডাল', count: 1 },
+                        { ...seasonalVeggies[0], quantity: '১ বাটি', count: 1 },
+                        { ...seasonalVeggies[1], quantity: '১ বাটি', count: 1 }
+                    ]
+                },
+                dinner: {
+                    title: '🌙 রাতের খাবার',
+                    items: [
+                        { ...foodDatabase.grains[0], quantity: '১ কাপ ভাত', count: 1 },
+                        { ...foodDatabase.proteins[1], quantity: '১০০ গ্রাম মুরগি', count: 1 },
+                        { ...seasonalVeggies[2] || seasonalVeggies[0], quantity: '১ বাটি সবজি', count: 1 },
+                        { ...seasonalFruits[1] || seasonalFruits[0], quantity: '১টি ফল', count: 1 }
+                    ]
+                },
+                snacks: {
+                    title: '🍪 স্ন্যাকস',
+                    items: [
+                        { ...foodDatabase.snacks[0], quantity: '১ কাপ মুড়ি', count: 1 },
+                        { ...foodDatabase.snacks[2], quantity: '১০টি বাদাম', count: 1 },
+                        { ...seasonalFruits[2] || seasonalFruits[1], quantity: '১টি ফল', count: 1 }
+                    ]
+                }
+            };
+
+            let html = '';
+            for (const [key, meal] of Object.entries(meals)) {
+                html += `
+                    <div class="meal-plan">
+                        <div class="meal-header">${meal.title}</div>
+                        <div class="meal-items">
+                `;
+
+                let total = 0;
+                meal.items.forEach(item => {
+                    const itemCalories = Math.round(item.calories * item.count);
+                    total += itemCalories;
+                    html += `
+                        <div class="meal-item">
+                            <div>
+                                <strong>${item.name}</strong>
+                                <span style="color: #666; margin-left: 10px;">(${item.quantity})</span>
+                            </div>
+                            <span style="color: #4caf50; font-weight: bold;">${itemCalories} ক্যাল</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                            <div class="meal-total">মোট: ${total} ক্যালরি</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('mealPlanContent').innerHTML = html;
+        }
+
+        function displayFoodDatabase() {
+            const categories = {
+                vegetables: '🥬 সবজি',
+                fruits: '🍎 ফল',
+                grains: '🍚 শস্য',
+                proteins: '🥚 প্রোটিন',
+                snacks: '🍿 স্ন্যাকস'
+            };
+
+            let html = '';
+            for (const [key, items] of Object.entries(foodDatabase)) {
+                html += `
+                    <div class="food-category">
+                        <div class="category-title">${categories[key]}</div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>খাবার</th>
+                                    <th style="text-align: center;">ক্যালরি</th>
+                                    <th style="text-align: center;">প্রোটিন (গ্রাম)</th>
+                                    <th style="text-align: center;">কার্বস (গ্রাম)</th>
+                                    <th style="text-align: center;">ফ্যাট (গ্রাম)</th>
+                                    ${items[0].seasonal ? '<th style="text-align: center;">ঋতু</th>' : ''}
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                items.forEach(item => {
+                    html += `
+                        <tr>
+                            <td><strong>${item.name}</strong></td>
+                            <td style="text-align: center;">${item.calories}</td>
+                            <td style="text-align: center;">${item.protein}</td>
+                            <td style="text-align: center;">${item.carbs}</td>
+                            <td style="text-align: center;">${item.fat}</td>
+                    `;
+                    
+                    if (item.seasonal) {
+                        const seasons = item.seasonal.map(s => seasonMap[s]).join(', ');
+                        html += `<td style="text-align: center; font-size: 0.85em;">${seasons}</td>`;
+                    }
+                    
+                    html += `</tr>`;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            document.getElementById('foodsContent').innerHTML = html;
+        }
+
+        function calculate() {
+            calculateBMI();
+            calculateCalories();
+        }
+
+        // Initialize
+        window.onload = function() {
+            calculate();
+            displayFoodDatabase();
+        };
+    </script>
+</body>
+</html>
